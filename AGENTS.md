@@ -14,8 +14,8 @@ board during the work, not only at release time.
 
 ## Build
 
-`./gradlew releaseZip test` compiles against the game, LunaLib and Theory of Toolbox 1.0.13
-(`gradle.properties` names the folders), runs the checks and tests, and writes
+`./gradlew releaseZip test` compiles against the game, LunaLib and Theory of Toolbox 2.0.1 or newer
+(`gradle.properties` names the game folder; a Theory of Toolbox copy without a `mod_info.json` is skipped), runs the checks and tests, and writes
 `ToolboxEconomyCurves.zip` in this folder.
 
 ## Layout

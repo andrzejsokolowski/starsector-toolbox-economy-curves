@@ -34,8 +34,11 @@ dependencies {
     // OddiszCommons supplies the shared ledger: the sibling project's build, or an installed copy.
     compileOnly files('../OddiszCommons/jars/OddiszCommons.jar')
     compileOnly fileTree(dir: "${starsectorPath}/mods", include: '**/OddiszCommons.jar')
-    // Theory of Toolbox is a hard dependency. Found wherever it is installed, whatever the folder's version.
-    compileOnly fileTree(dir: "${starsectorPath}/mods", include: '**/AoTDToolboxTheory.jar')
+    // Theory of Toolbox (2.0.1 or newer) is a hard dependency. Found wherever it is installed, whatever
+    // the folder's version. Old copies switched off (mod_info.json renamed) stay off the build path.
+    compileOnly fileTree(dir: "${starsectorPath}/mods", include: '**/AoTDToolboxTheory.jar').filter { jar ->
+        new File(jar.parentFile.parentFile, 'mod_info.json').isFile()
+    }
     // Scheduler Fork classes that the original Theory of Toolbox does not have.
     compileOnly sourceSets.stubs.output
 

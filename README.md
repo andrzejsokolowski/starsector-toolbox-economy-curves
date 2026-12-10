@@ -38,7 +38,7 @@ Big colonies therefore run short of domestic goods, and their farms run short of
 
 ## Requirements
 
-- AoTD - Theory of Toolbox 1.0.13
+- AoTD - Theory of Toolbox 2.0.1 or newer (any later version works)
 - LunaLib
 - [OddiszCommons](https://fractalsoftworks.com/forum/index.php?topic=36282) 0.2.0 or newer (any later version works)
 

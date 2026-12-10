@@ -1,3 +1,6 @@
+Version 1.1.3 (2026-12-10)
+- Now requires AoTD - Theory of Toolbox 2.0.1 or newer, and works with any later version: the game no longer turns this mod off when Theory of Toolbox 2.0.1 is installed. With an older Theory of Toolbox the game stops at start and says which version to get.
+
 Version 1.1.2 (2026-12-10)
 - Now lists Starsector 0.98.5a-RC10 as its game version.
 

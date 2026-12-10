@@ -12,7 +12,7 @@ public class ToolboxEconomyCurvesPlugin extends BaseModPlugin {
 
     @Override
     public void onApplicationLoad() {
-        OddiszCommonsVersion.require();
+        RequiredVersions.require();
     }
 
     @Override
