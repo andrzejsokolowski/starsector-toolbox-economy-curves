@@ -86,6 +86,11 @@ public final class Settings {
         return (float) Math.max(0d, Math.min(10d, percent)) / 100f;
     }
 
+    /** Contracts the colonies can fill are taken by themselves. */
+    public static boolean autoAcceptContracts() {
+        return Boolean.TRUE.equals(LunaSettings.getBoolean(ToolboxEconomyCurvesPlugin.MOD_ID, "tec_contracts_auto"));
+    }
+
     private static String string(String key, String fallback) {
         String value = LunaSettings.getString(ToolboxEconomyCurvesPlugin.MOD_ID, key);
         return value == null ? fallback : value.trim();

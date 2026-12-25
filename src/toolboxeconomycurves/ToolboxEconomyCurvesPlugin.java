@@ -4,6 +4,7 @@ import com.fs.starfarer.api.BaseModPlugin;
 import com.fs.starfarer.api.Global;
 import com.fs.starfarer.api.campaign.listeners.ListenerManagerAPI;
 
+import toolboxeconomycurves.contracts.ContractAutoAccept;
 import toolboxeconomycurves.raids.FairRaidLoot;
 
 public class ToolboxEconomyCurvesPlugin extends BaseModPlugin {
@@ -18,6 +19,7 @@ public class ToolboxEconomyCurvesPlugin extends BaseModPlugin {
     @Override
     public void onGameLoad(boolean newGame) {
         CurveScript.install();
+        ContractAutoAccept.install();
         ListenerManagerAPI listeners = Global.getSector().getListenerManager();
         if (!listeners.hasListenerOfClass(FairRaidLoot.class)) listeners.addListener(new FairRaidLoot(), true);
     }

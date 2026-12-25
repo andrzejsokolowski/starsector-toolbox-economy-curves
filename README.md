@@ -36,6 +36,14 @@ Big colonies therefore run short of domestic goods, and their farms run short of
   group takes in a raid. A full raid uses 10 groups, so it takes 10 percent by default. With
   Theory of Toolbox alone, a full raid takes the colony's whole surplus.
 
+- **Contract auto-accept** (Contracts tab, off by default): once a day, takes the posted Theory of
+  Toolbox trade contracts your colonies can fill, best paid first. Up to 3 a day and one per
+  commodity a month.
+  - A contract is taken only if it pays more than exporting the goods and leaves 15 percent to spare.
+  - Colonies that can't deliver (no spaceport, no accessibility, blockaded or about to be raided)
+    don't count.
+  - After a missed delivery, that commodity takes no new contract for 180 days.
+
 ## Requirements
 
 - AoTD - Theory of Toolbox 2.0.1 or newer (any later version works)
@@ -49,5 +57,11 @@ Big colonies therefore run short of domestic goods, and their farms run short of
 
 ## Saves
 
-Nothing from this mod is written into a save, so you can add it to a game in progress or remove
-it from one.
+You can add this mod to a game in progress or remove it from one. The only thing it writes into a
+save is contract auto-accept's list of running contracts, plain text and numbers that the game ignores
+without the mod.
+
+## Credits
+
+Contract auto-accept (`src/toolboxeconomycurves/contracts`) is ported from Auto Colonies by Mjolniar.
+Auto Colonies' licence allows any use except selling, so that part may not be sold.

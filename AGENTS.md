@@ -3,14 +3,16 @@
 These instructions apply to this repository, including when it is opened without the parent mod workspace.
 The workspace `AGENTS.md` one folder up still governs releases, packaging, Git identity and communication.
 
-## Notion
+## Venolio
 
-Tasks, history and test lists: the **Toolbox Economy Curves board** in Andrzej's Notion, under
-**Starsector mods** (`collection://c2853687-d128-4f5a-adf3-651780f31e8a`). Working rules and game
-API notes: **Claude Information** (`collection://7bf9b1d6-b9e5-4b62-87f1-757bbaa51919`), starting
-with "Start here: working on Starsector mods through Notion". Ticket ids start with TEC. Read the
-board with `notion-query-data-sources` mode `view` on `view://3fe20ca7-5d20-81cf-8105-000ce6d314e6`. Update the
-board during the work, not only at release time.
+Tasks, history and test lists: the **Toolbox Economy Curves board** in the author's Venolio app
+(space Local files, page Starsector mods), database `eca111db-10ea-4752-8a64-cccc77fe2791`. Working
+rules and game API notes: **Claude Information** (database `403b0ef6-5c01-4432-a3d3-5e6384ec98c2`),
+starting with "Start here: working on Starsector mods through Venolio". Ticket ids start with TEC.
+Update the board during the work, not only at release time. Venolio shows no ticket numbers yet, so
+find a ticket by its title. Read the board with `query_database` on the database id above, and open
+a ticket with `fetch` or `get_page`. Notion is no longer used (since 2026-12-08). The Venolio tools
+(`mcp__venolio__*`) are deferred: load them with ToolSearch first.
 
 ## Build
 
@@ -45,6 +47,12 @@ board during the work, not only at release time.
   Taken off every colony before a save (`suspend`), so saves never hold it.
 - `src/toolboxeconomycurves/raids` - swaps Theory of Toolbox's commodity raid targets for
   `FairCommodityRaid` at listener priority 1.
+- `src/toolboxeconomycurves/contracts` - contract auto-accept (`tec_contracts_auto`, off by default),
+  ported from Auto Colonies' `CAContracts` (Mjolniar; any use but selling). `ContractAutoAccept` is a
+  transient script with one pass a game day, never while paused (Theory of Toolbox's contract window
+  breaks if an offer disappears while it is open). `ContractLedger` holds the rules and what running
+  contracts were signed on, no game classes, tested; its map of strings and numbers is the one thing
+  this mod keeps in a save (`$tec_contract_ledger` in the persistent data).
 - `src/toolboxeconomycurves/Settings` - LunaLib reads with defaults.
 - `src/toolboxeconomycurves/fork` - Theory of Toolbox Scheduler Fork support. `SchedulerFork` finds the
   fork by its version ("spp") or name and, after each pass, reports the colonies whose multipliers moved
